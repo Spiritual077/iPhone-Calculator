@@ -1,0 +1,106 @@
+/* iPhone-style Calculator */
+:root {
+  --bg: #000000;
+  --display-text: #ffffff;
+  --btn-text: #ffffff;
+  --btn-num: #333333;
+  --btn-fn: #a5a5a5;
+  --btn-op: #ff9f0a;
+  --btn-active: #737373;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu,
+    Cantarell, 'Fira Sans', 'Droid Sans', 'Helvetica Neue', Arial, sans-serif;
+  background: var(--bg);
+  color: var(--display-text);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.app {
+  width: 100%;
+  max-width: 420px;
+  padding: 16px;
+}
+
+.calculator {
+  width: 100%;
+}
+
+.display {
+  width: 100%;
+  min-height: 96px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-end;
+  padding: 16px;
+  font-size: 56px;
+  line-height: 1;
+  font-weight: 300;
+  overflow: hidden;
+  word-break: break-all;
+}
+
+.keys {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+
+.btn {
+  position: relative;
+  border: none;
+  outline: none;
+  height: 64px;
+  border-radius: 32px;
+  font-size: 28px;
+  color: var(--btn-text);
+  background: var(--btn-num);
+  cursor: pointer;
+  transition: filter 120ms ease, background 120ms ease;
+  user-select: none;
+}
+
+.btn:active,
+.btn.active {
+  filter: brightness(1.2);
+}
+
+.btn.fn {
+  color: #000;
+  background: var(--btn-fn);
+}
+
+.btn.op {
+  background: var(--btn-op);
+}
+
+.btn.equals {
+  background: var(--btn-op);
+}
+
+.zero {
+  grid-column: span 2;
+  text-align: left;
+  padding-left: 28px;
+}
+
+@media (max-width: 360px) {
+  .display { font-size: 44px; }
+  .btn { height: 56px; font-size: 24px; }
+}
+
+/* Accessibility */
+.btn:focus-visible {
+  outline: 3px solid #5dade2;
+  outline-offset: 2px;
+}
